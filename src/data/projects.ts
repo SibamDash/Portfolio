@@ -7,6 +7,7 @@ import type { Capability, Project } from '@/types'
 export const projects: Project[] = [
   {
     slug: 'enterprise-iam',
+    image: '/projects/enterprise-iam.jpg',
     title: 'Enterprise IAM',
     year: 2026,
     category: 'Security',
@@ -25,6 +26,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'sentinel',
+    image: '/projects/sentinel.jpg',
     title: 'Sentinel',
     year: 2026,
     category: 'Security',
@@ -42,6 +44,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'drmed',
+    image: '/projects/drmed.jpg',
     title: 'Dr.MeD',
     year: 2026,
     category: 'Applied AI',
@@ -59,6 +62,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'job-hunt-os',
+    image: '/projects/job-hunt-os.jpg',
     title: 'Job Hunt OS',
     year: 2025,
     category: 'Full-stack',
@@ -76,6 +80,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'glausco-crm',
+    image: '/projects/glausco-crm.jpg',
     title: 'GLAUSCO CRM',
     year: 2025,
     category: 'Full-stack',
@@ -92,6 +97,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'edutrack',
+    image: '/projects/edutrack.jpg',
     title: 'EduTrack',
     year: 2024,
     category: 'Full-stack',
@@ -108,6 +114,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'mad-money',
+    image: '/projects/mad-money.jpg',
     title: 'Mad Money',
     year: 2025,
     category: 'Mobile',
@@ -125,6 +132,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'event-notifier',
+    image: '/projects/event-notifier.jpg',
     title: 'Event Notifier',
     year: 2025,
     category: 'Systems',

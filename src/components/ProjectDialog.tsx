@@ -113,6 +113,18 @@ export function ProjectDialog({ project, onClose, onPrev, onNext }: ProjectDialo
         <div className="px-5 py-6 sm:px-7">
           <p className="text-[15px] leading-relaxed text-[var(--muted)]">{project.tagline}</p>
 
+          {project.image && (
+            <div className="mt-5 overflow-hidden border border-[var(--line)]">
+              <img
+                src={project.image}
+                alt={`${project.title} preview`}
+                loading="lazy"
+                decoding="async"
+                className="aspect-video w-full object-cover"
+              />
+            </div>
+          )}
+
           <p className="mt-4 text-[15px] leading-relaxed">{project.summary}</p>
 
           <h3 className="mono mt-8 text-[var(--dim)]">What it does</h3>

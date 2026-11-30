@@ -13,6 +13,7 @@ export type Project = {
   tech: string[]
   status: Status
   repo?: string
+  image?: string
 }
 
 export type Capability = {
