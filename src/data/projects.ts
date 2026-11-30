@@ -7,7 +7,7 @@ import type { Capability, Project } from '@/types'
 export const projects: Project[] = [
   {
     slug: 'enterprise-iam',
-    image: '/projects/enterprise-iam.jpg',
+    image: '/projects/enterprise-iam.png',
     title: 'Enterprise IAM',
     year: 2026,
     category: 'Security',
@@ -26,7 +26,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'sentinel',
-    image: '/projects/sentinel.jpg',
+    image: '/projects/sentinel.png',
     title: 'Sentinel',
     year: 2026,
     category: 'Security',
@@ -62,7 +62,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'job-hunt-os',
-    image: '/projects/job-hunt-os.jpg',
+    image: '/projects/job-hunt-os.png',
     title: 'Job Hunt OS',
     year: 2025,
     category: 'Full-stack',

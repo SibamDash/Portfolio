@@ -3,6 +3,7 @@ import { ArrowUpRight, GitHub, LinkedIn, Mail } from '@/components/Icons'
 import { profile } from '@/data/profile'
 
 const gmailCompose = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`
+const mailto = `mailto:${profile.email}`
 
 export function Contact() {
   return (
@@ -36,6 +37,12 @@ export function Contact() {
                     Send a mail
                   </span>
                   <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={mailto}
+                  className="mono self-center text-[var(--dim)] underline decoration-[var(--line-strong)] underline-offset-4 transition-colors hover:text-[var(--fg)]"
+                >
+                  or open your mail app
                 </a>
                 <a
                   href={profile.github}
