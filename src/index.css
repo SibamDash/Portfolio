@@ -1,0 +1,654 @@
+@import 'tailwindcss';
+
+/* Self-hosted calligraphic face, used only for the monogram. */
+@font-face {
+  font-family: 'Great Vibes';
+  src: url('/fonts/great-vibes-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-script: 'Great Vibes', 'Segoe Script', 'Brush Script MT', cursive;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #08090a;
+  --bg-soft: #0b0d0e;
+  --surface: #101314;
+  --surface-2: #14181a;
+  --line: #202425;
+  --line-strong: #2c3133;
+  --text: #ededea;
+  --muted: #9a9e9b;
+  --dim: #8b8f8a;
+  --accent: #c9f24f;
+  --accent-ink: #0d1005;
+  --accent-soft: rgba(201, 242, 79, 0.1);
+  --accent-line: rgba(201, 242, 79, 0.35);
+  --warn: #e8b04b;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f4ed;
+  --bg-soft: #f1eee6;
+  --surface: #fffdf7;
+  --surface-2: #f7f4ea;
+  --line: #e0dccf;
+  --line-strong: #cbc6b6;
+  --text: #16170f;
+  --muted: #5f6259;
+  --dim: #62655c;
+  --accent: #52730a;
+  --accent-ink: #f8f6ee;
+  --accent-soft: rgba(82, 115, 10, 0.1);
+  --accent-line: rgba(82, 115, 10, 0.35);
+  --warn: #8a5a00;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .tilt {
+    transform: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 9px;
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.6;
+  }
+  70%,
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/*
+ * Components live in Tailwind's components layer so utilities (hidden, h-10,
+ * px-3.5 …) can still override them. Unlayered rules would win every conflict.
+ */
+@layer components {
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    opacity: 0.34;
+  }
+
+  /* Signature monogram: a calligraphic mark inside a hairline frame. */
+  .logo-mark {
+    position: relative;
+    display: grid;
+    height: 40px;
+    width: 50px;
+    place-items: center;
+    border: 1px solid var(--accent-line);
+    color: var(--accent);
+    overflow: hidden;
+    transition:
+      border-color 220ms ease,
+      background-color 220ms ease;
+  }
+
+  .logo-mark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent-soft);
+    opacity: 0;
+    transition: opacity 260ms ease;
+  }
+
+  .logo-mark .signature {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-script);
+    font-size: 22px;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  .logo:hover .logo-mark,
+  .logo:focus-visible .logo-mark {
+    border-color: var(--accent);
+  }
+
+  .logo:hover .logo-mark::after {
+    opacity: 1;
+  }
+
+  /* Floating control dock: a glass pill of icon actions with labels on hover. */
+  .rail {
+    gap: 2px;
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.9);
+  }
+
+  .rail-btn {
+    position: relative;
+    display: inline-flex;
+    height: 40px;
+    width: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    color: var(--muted);
+    transition:
+      color 180ms ease,
+      background-color 180ms ease,
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .rail-btn:hover {
+    color: var(--text);
+    background: var(--surface-2);
+  }
+
+  .rail-btn:active {
+    transform: scale(0.92);
+  }
+
+  .rail-btn-accent {
+    color: var(--accent);
+  }
+
+  .rail-btn-accent:hover {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .rail-icon {
+    display: inline-flex;
+    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .rail-btn:hover .rail-icon {
+    transform: rotate(22deg);
+  }
+
+  .rail-tip {
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: 50%;
+    padding: 4px 8px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 4px);
+    transition:
+      opacity 160ms ease,
+      transform 160ms ease;
+  }
+
+  .rail-btn:hover .rail-tip,
+  .rail-btn:focus-visible .rail-tip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  @media (min-width: 80rem) {
+    .rail-tip {
+      top: 50%;
+      right: calc(100% + 10px);
+      bottom: auto;
+      left: auto;
+      transform: translate(4px, -50%);
+    }
+
+    .rail-btn:hover .rail-tip,
+    .rail-btn:focus-visible .rail-tip {
+      transform: translate(0, -50%);
+    }
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 3px 7px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 44px;
+    padding: 0 1.15rem;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 500;
+    isolation: isolate;
+    overflow: hidden;
+    transition:
+      color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .btn svg {
+    transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .btn:hover .btn-arrow-down {
+    transform: translateY(2px);
+  }
+
+  /* Framed action whose colour rises from the baseline instead of a flat hover. */
+  .btn-primary {
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent-line);
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-primary:hover {
+    color: var(--accent-ink);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  .btn-primary:hover::before {
+    transform: scaleY(1);
+  }
+
+  /* Secondary action: a text line with a rule that wipes across on hover. */
+  .btn-ghost {
+    padding: 0;
+    color: var(--muted);
+  }
+
+  .btn-ghost::before,
+  .btn-ghost::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+  }
+
+  .btn-ghost::before {
+    background: var(--line);
+  }
+
+  .btn-ghost::after {
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-ghost:hover {
+    color: var(--text);
+  }
+
+  .btn-ghost:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Filter marks: a rule under each label rather than a pill. */
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 0.45rem;
+    min-height: 36px;
+    padding: 0 0 10px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: color 180ms ease;
+  }
+
+  .chip::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .chip:hover {
+    color: var(--text);
+  }
+
+  .chip:hover::after,
+  .chip[aria-pressed='true']::after {
+    transform: scaleX(1);
+  }
+
+  .chip[aria-pressed='true'] {
+    color: var(--accent);
+  }
+
+  /* Icon action: corner ticks that draw a frame only on hover. */
+  .icon-btn {
+    position: relative;
+    display: inline-flex;
+    height: 40px;
+    width: 40px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    transition: color 180ms ease;
+  }
+
+  .icon-btn::before,
+  .icon-btn::after {
+    content: '';
+    position: absolute;
+    height: 7px;
+    width: 7px;
+    border-style: solid;
+    border-color: var(--line-strong);
+    transition:
+      width 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      height 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 240ms ease;
+  }
+
+  .icon-btn::before {
+    top: 0;
+    left: 0;
+    border-width: 1px 0 0 1px;
+  }
+
+  .icon-btn::after {
+    right: 0;
+    bottom: 0;
+    border-width: 0 1px 1px 0;
+  }
+
+  .icon-btn:hover {
+    color: var(--text);
+  }
+
+  .icon-btn:hover::before,
+  .icon-btn:hover::after {
+    width: 100%;
+    height: 100%;
+    border-color: var(--accent-line);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transition:
+      border-color 200ms ease,
+      background-color 200ms ease,
+      transform 200ms ease;
+  }
+
+  .card:hover {
+    border-color: var(--line-strong);
+    background: var(--surface-2);
+  }
+
+  /* A pointer-following wash on cards — background-image, so content stays above it. */
+  .spotlight:hover {
+    background-image: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 50%),
+      var(--accent-soft),
+      transparent 70%
+    );
+  }
+
+  /* Inline cross-reference: plain text until the rule draws in under it. */
+  .link-line {
+    position: relative;
+    display: inline-block;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: var(--muted);
+    transition: color 180ms ease;
+  }
+
+  .link-line::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .link-line:hover {
+    color: var(--text);
+  }
+
+  .link-line:hover::after,
+  .link-line:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Card that leans toward the pointer; variables are set from the card itself. */
+  .tilt {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+      translateY(var(--ty, 0px));
+    transition:
+      transform 200ms ease-out,
+      border-color 200ms ease,
+      background-color 200ms ease,
+      box-shadow 240ms ease;
+    will-change: transform;
+  }
+
+  .tilt:hover {
+    --ty: -2px;
+    box-shadow: 0 16px 40px -28px rgb(0 0 0 / 0.7);
+  }
+
+  .tilt:active {
+    --ty: 0px;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .overlay-in {
+    animation: overlay-in 180ms ease-out both;
+  }
+
+  .panel-in {
+    animation: panel-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .fade-rise {
+    animation: fade-rise 320ms ease-out both;
+  }
+
+  .pulse-dot {
+    position: relative;
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+
+  .pulse-dot::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    opacity: 0;
+    animation: pulse 2.6s ease-out infinite;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 0.5rem 0.9rem;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: transform 160ms ease;
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+}
