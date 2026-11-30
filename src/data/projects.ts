@@ -44,7 +44,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'drmed',
-    image: '/projects/drmed.jpg',
+    image: '/projects/drmed.png',
     title: 'Dr.MeD',
     year: 2026,
     category: 'Applied AI',
@@ -80,7 +80,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'glausco-crm',
-    image: '/projects/glausco-crm.jpg',
+    image: '/projects/glausco-crm.png',
     title: 'GLAUSCO CRM',
     year: 2025,
     category: 'Full-stack',
@@ -97,7 +97,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'edutrack',
-    image: '/projects/edutrack.jpg',
+    image: '/projects/edutrack.png',
     title: 'EduTrack',
     year: 2024,
     category: 'Full-stack',
@@ -114,7 +114,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'mad-money',
-    image: '/projects/mad-money.jpg',
+    image: '/projects/mad-money.png',
     title: 'Mad Money',
     year: 2025,
     category: 'Mobile',
